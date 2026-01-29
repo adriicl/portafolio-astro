@@ -1,6 +1,23 @@
 ---
 const experiences = [
   {
+    company: "Runmake",
+    role: "Desarrollador FullStack",
+    location: "Hibrido (Alicante)",
+    period: "Octubre 2025 – Actualidad",
+    description: "Plataforma SaaS para gestión y monetización de canales de Telegram",
+    achievements: [
+      "Desarrollo de una plataforma completa en Laravel para la gestión integral de canales de Telegram",
+      "Sistema de creación y programación de publicaciones con editor avanzado y gestión de contenido multimedia",
+      "Implementación de un panel de administración para gestionar usuarios, permisos y roles dentro de los canales",
+      "Desarrollo de funcionalidades de edición y configuración de canales, incluyendo personalización de configuraciones y metadatos",
+      "Sistema de monetización integrado que permite gestionar ingresos y métricas de rendimiento de los canales",
+      "Arquitectura escalable y modular que facilita la integración con la API de Telegram y futuras expansiones"
+    ],
+    technologies: ["Laravel", "PHP", "Telegram API", "MySQL", "Blade"],
+    color: "cyan"
+  },
+  {
     company: "InfoExpo",
     role: "Desarrollador FullStack",
     location: "Orihuela, Alicante",
@@ -43,7 +60,8 @@ const experiences = [
     ],
     technologies: ["Soporte Técnico", "Hardware", "Software"],
     color: "purple"
-  }
+  },
+  
 ];
 
 const getColorClasses = (color: string) => {
@@ -68,6 +86,13 @@ const getColorClasses = (color: string) => {
       text: "text-purple-400",
       glow: "shadow-purple-400/20",
       dot: "bg-purple-400"
+    },
+    cyan: {
+      border: "border-cyan-400/30",
+      bg: "from-cyan-400/20 to-cyan-600/20",
+      text: "text-cyan-400",
+      glow: "shadow-cyan-400/20",
+      dot: "bg-cyan-400"
     }
   };
   return colors[color as keyof typeof colors] || colors.green;
@@ -97,7 +122,7 @@ const getColorClasses = (color: string) => {
     <!-- Timeline -->
     <div class="relative">
       <!-- Línea vertical -->
-      <div class="hidden md:block absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-green-400 via-blue-400 to-purple-400"></div>
+      <div class="hidden md:block absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-400 via-green-400 to-purple-400"></div>
 
       <!-- Experiencias -->
       <div class="space-y-12 md:space-y-16">
