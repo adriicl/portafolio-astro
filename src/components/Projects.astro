@@ -3,11 +3,10 @@ const projects = [
   { 
     title: "TrueKapp", 
     description: "Una plataforma web donde los usuarios pueden subir objetos que quieren intercambiar y buscar objetos de su interés. En lugar de usar dinero, los usuarios ofrecen sus propios objetos a cambio. Ademas de un sistema de mensajeria entre los usuarios.", 
-    link: "https://youtu.be/2EwuiPOeQC8", 
+    link: "https://truekapp.xyz/", 
     image: "img/truekapp.png",
     technologies: ["Laravel", "PHP", "MySQL", 'JavaScript','Tailwind CSS','Laravel Blade', 'API Rest'],
     category: "Full-Stack",
-    featured: true,
     year: "2025"
   },
   { 
@@ -19,24 +18,6 @@ const projects = [
     category: "Frontend",
     year: "2024"
   },
-  { 
-    title: "Marvel App", 
-    description: "Aplicación de Marvel construida con Angular, Scss y RxJs, que permite explorar personajes, series y películas de Marvel. A través de una API publica.", 
-    link: "https://adriicl.github.io/toh-base/", 
-    image: "img/marvel.jpg",
-    technologies: ["Angular", "Scss", "RxJs"],
-    category: "UI/UX",
-    year: "2024"
-  },
-  { 
-    title: "E-commerce Platform", 
-    description: "Una plataforma de comercio electrónico full-stack impulsada por Laravel y Vue.js, con autenticación de usuario, gestión de productos y procesamiento de pagos.", 
-    link: "", 
-    image: "img/futbol.webp",
-    technologies: ["Laravel", "Vue.js", "PHP", "MySQL"],
-    category: "Full-Stack",
-    year: "2024"
-  }
 ];
 
 const getCategoryColor = (category: string) => {
@@ -77,10 +58,10 @@ const getCategoryBg = (category: string) => {
     <div class="mb-20">
       <div class="inline-flex items-center space-x-3 mb-4">
         <span class="text-green-400 font-mono text-sm">04.</span>
-        <h2 class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Proyectos</h2>
+        <h2 class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Proyectos personales</h2>
       </div>
       <div class="w-32 h-0.5 bg-gradient-to-r from-green-400 to-transparent mb-6"></div>
-      <p class="text-gray-400 text-lg max-w-2xl">Una selección de mis trabajos más recientes. Cada proyecto representa un desafío único y una oportunidad de aprendizaje.</p>
+      <p class="text-gray-400 text-lg max-w-2xl">Dos proyectos personales que representan mi experiencia creando aplicaciones web y experiencias interactivas.</p>
     </div>
 
     <!-- Proyecto destacado -->
@@ -165,16 +146,16 @@ const getCategoryBg = (category: string) => {
     <div class="mb-16">
       <div class="flex items-center space-x-3 mb-8">
         <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse" style="animation-delay: 0.5s;"></div>
-        <h3 class="text-2xl font-bold text-white">Más Proyectos</h3>
+        <h3 class="text-2xl font-bold text-white">Proyectos seleccionados</h3>
       </div>
       
-       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        {projects.filter(p => !p.featured).map(project => (
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {projects.map((project, index) => (
           <a href={project.link} target="_blank" rel="noopener noreferrer" class="group block h-full">
-            <div class="relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm border border-white/10 hover:border-green-400/30 transition-all duration-500 hover:transform hover:translate-y-[-8px]">
+            <div class="relative flex h-full flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm border border-white/10 hover:border-green-400/30 transition-all duration-500 hover:transform hover:translate-y-[-8px]">
               
               <!-- Imagen con overlay -->
-              <div class="relative h-56 overflow-hidden">
+              <div class="relative h-64 overflow-hidden">
                 <img
                   src={project.image}
                   alt={project.title}
@@ -182,13 +163,16 @@ const getCategoryBg = (category: string) => {
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#0a192f] via-[#0a192f]/60 to-transparent"></div>
                 
-                <!-- Badge categoría -->
-                <div class="absolute top-4 right-4">
+                <!-- Categoría y número -->
+                <div class="absolute top-4 left-4">
                   <div class={`px-3 py-1.5 ${getCategoryBg(project.category)} backdrop-blur-md rounded-full border text-xs font-semibold`}>
                     <span class={`bg-gradient-to-r ${getCategoryColor(project.category)} bg-clip-text text-transparent`}>
                       {project.category}
                     </span>
                   </div>
+                </div>
+                <div class="absolute top-4 right-4 rounded-full border border-white/20 bg-[#0a192f]/70 px-3 py-1.5 font-mono text-xs text-white backdrop-blur-md">
+                  {String(index + 1).padStart(2, "0")}
                 </div>
 
                 <!-- Año -->
@@ -198,32 +182,28 @@ const getCategoryBg = (category: string) => {
               </div>
 
               <!-- Contenido -->
-              <div class="p-6">
+              <div class="flex flex-1 flex-col p-7 lg:p-8">
+                <div class="text-green-400 font-mono text-sm mb-2">{project.year}</div>
                 <h4 class="text-xl font-bold text-white mb-3 group-hover:text-green-400 transition-colors duration-300">
                   {project.title}
                 </h4>
 
-                <p class="text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3">
+                <p class="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
                   {project.description}
                 </p>
 
-                <!-- Tecnologías principales -->
-                <div class="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.slice(0, 3).map(tech => (
+                <!-- Tecnologías -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                  {project.technologies.map(tech => (
                     <span class="px-2 py-1 bg-white/5 text-gray-400 text-xs rounded border border-white/10">
                       {tech}
                     </span>
                   ))}
-                  {project.technologies.length > 3 && (
-                    <span class="px-2 py-1 bg-white/5 text-gray-400 text-xs rounded border border-white/10">
-                      +{project.technologies.length - 3}
-                    </span>
-                  )}
                 </div>
 
                 <!-- Link -->
-                <div class="flex items-center space-x-2 text-green-400 font-medium text-sm group-hover:text-white transition-colors duration-300">
-                  <span>Ver detalles</span>
+                <div class="mt-auto flex items-center space-x-2 text-green-400 font-medium text-sm group-hover:text-white transition-colors duration-300">
+                  <span>Explorar proyecto</span>
                   <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                   </svg>

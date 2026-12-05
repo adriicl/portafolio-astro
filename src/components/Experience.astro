@@ -3,18 +3,16 @@ const experiences = [
   {
     company: "Runmake",
     role: "Desarrollador FullStack",
-    location: "Hibrido (Alicante)",
-    period: "Octubre 2025 – Actualidad",
-    description: "Plataforma SaaS para gestión y monetización de canales de Telegram",
+    location: "Alicante",
+    period: "Noviembre 2025 – Actualidad",
+    description: "Desarrollo de aplicaciones web y soluciones a medida en una consultoría tecnológica",
     achievements: [
-      "Desarrollo de una plataforma completa en Laravel para la gestión integral de canales de Telegram",
-      "Sistema de creación y programación de publicaciones con editor avanzado y gestión de contenido multimedia",
-      "Implementación de un panel de administración para gestionar usuarios, permisos y roles dentro de los canales",
-      "Desarrollo de funcionalidades de edición y configuración de canales, incluyendo personalización de configuraciones y metadatos",
-      "Sistema de monetización integrado que permite gestionar ingresos y métricas de rendimiento de los canales",
-      "Arquitectura escalable y modular que facilita la integración con la API de Telegram y futuras expansiones"
+      "Plataforma SaaS para gestionar canales de Telegram: creación, edición y programación de publicaciones, contenido multimedia, administración de usuarios, roles y permisos",
+      "Integración con la API de Telegram y funcionalidades de monetización y seguimiento de métricas de rendimiento",
+      "Aplicación de cuestionarios tipo test para profesionales médicos, con inicio de sesión integrado mediante una plataforma externa y redirecciones entre aplicaciones",
+      "Aplicación de gestión para farmacias en desarrollo, incorporando funcionalidades basadas en inteligencia artificial"
     ],
-    technologies: ["Laravel", "PHP", "Telegram API", "MySQL", "Blade"],
+    technologies: ["Laravel", "PHP", "Telegram API", "MySQL", "IA"],
     color: "cyan"
   },
   {
@@ -24,10 +22,10 @@ const experiences = [
     period: "Febrero 2025 – Julio 2025",
     description: "Desarrollo de soluciones empresariales y sistemas de gestión",
     achievements: [
-      "Diseñé y desarrollé plantillas personalizadas con Laravel Blade, asegurando una estructura clara y reutilizable",
-      "Implementé nuevas funcionalidades en la web corporativa, mejorando la experiencia de usuario",
-      "Desarrollé un sistema de gestión de incidencias en FacturaScripts (ERP en PHP) adaptado a las necesidades de la empresa",
-      "Desarrollé un sistema de autenticación con OAuth2 en Laravel que centralizó el acceso a varias aplicaciones, reduciendo la redundancia de cuentas y aumentando la eficiencia del inicio de sesión en un 40%"
+      "Diseño y desarrollo de plantillas personalizadas con Laravel Blade, manteniendo una estructura clara y reutilizable",
+      "Implementación de nuevas funcionalidades en la web corporativa para mejorar la experiencia de usuario",
+      "Desarrollo de un sistema de gestión de incidencias en FacturaScripts, adaptado a las necesidades de la empresa",
+      "Implementación de un sistema de autenticación OAuth2 en Laravel para centralizar el acceso a varias aplicaciones y reducir la redundancia de cuentas"
     ],
     technologies: ["Laravel", "PHP", "OAuth2", "FacturaScripts", "Blade"],
     color: "green"
@@ -37,13 +35,13 @@ const experiences = [
     role: "Desarrollador FullStack",
     location: "Orihuela, Alicante",
     period: "Enero 2025 – Julio 2025",
-    description: "Plataforma de trueques con arquitectura MVC",
+    description: "Plataforma web de trueques con arquitectura MVC",
     achievements: [
-      "Desarrollo colaborativo de una plataforma web en Laravel con arquitectura MVC y control de versiones en Git/GitHub",
-      "Implementación de un sistema de trueques entre usuarios, incluyendo gestión de ofertas, aceptación y seguimiento de intercambios",
-      "Sistema de mensajería interna entre usuarios con control de permisos y almacenamiento seguro",
+      "Desarrollo colaborativo de una plataforma web en Laravel con arquitectura MVC y control de versiones mediante Git/GitHub",
+      "Implementación de un sistema de trueques con gestión de ofertas, aceptación y seguimiento de intercambios",
+      "Desarrollo de mensajería interna entre usuarios con control de permisos y almacenamiento seguro",
       "Diseño de una interfaz moderna y responsive con Tailwind CSS",
-      "Uso de controladores, seeders, y factories para pruebas y generación de datos realistas"
+      "Uso de controladores, seeders y factories para pruebas y generación de datos"
     ],
     technologies: ["Laravel", "MVC", "Git", "Tailwind CSS", "MySQL"],
     color: "blue"
@@ -55,13 +53,12 @@ const experiences = [
     period: "Octubre 2022 – Enero 2023",
     description: "Soporte técnico y mantenimiento de aplicaciones",
     achievements: [
-      "Brindé soporte técnico en hardware y software a clientes y personal interno",
-      "Gestioné y mantuve una aplicación para clientes, garantizando un funcionamiento fluido y mejorando la satisfacción del usuario"
+      "Soporte técnico de hardware y software a clientes y personal interno",
+      "Gestión y mantenimiento de una aplicación para clientes, garantizando su correcto funcionamiento"
     ],
     technologies: ["Soporte Técnico", "Hardware", "Software"],
     color: "purple"
-  },
-  
+  }
 ];
 
 const getColorClasses = (color: string) => {
@@ -208,6 +205,23 @@ const getColorClasses = (color: string) => {
             </div>
           );
         })}
+      </div>
+    </div>
+
+    <!-- Formación -->
+    <div class="mt-20">
+      <h3 class="text-3xl font-bold text-white mb-8">Formación</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-6 bg-white/5 backdrop-blur-sm border border-green-400/20 rounded-2xl">
+          <p class="text-green-400 font-mono text-sm mb-2">2023 – 2025</p>
+          <h4 class="text-xl font-semibold text-white">Desarrollo de Aplicaciones Web (DAW)</h4>
+          <p class="text-gray-400 mt-2">FP Grado Superior · EFA El Campico · Jacarilla, Alicante</p>
+        </div>
+        <div class="p-6 bg-white/5 backdrop-blur-sm border border-blue-400/20 rounded-2xl">
+          <p class="text-blue-400 font-mono text-sm mb-2">2020 – 2022</p>
+          <h4 class="text-xl font-semibold text-white">Sistemas Microinformáticos y Redes (SMR)</h4>
+          <p class="text-gray-400 mt-2">FP Grado Medio · IES Las Espeñetas · Orihuela, Alicante</p>
+        </div>
       </div>
     </div>
 
