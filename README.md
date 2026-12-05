@@ -1,48 +1,32 @@
-# Astro Starter Kit: Basics
+# Portafolio
+
+Portafolio creado con Astro y desplegado en Netlify.
+
+## Formulario de contacto
+
+El formulario envía los mensajes a través de [Resend](https://resend.com/) usando una ruta del servidor de Astro. El plan gratuito de Resend sirve para empezar; este servicio envía los correos, pero no crea un buzón de correo.
+
+1. Crea una cuenta en Resend y genera una API key.
+2. Verifica un dominio en Resend y configura sus registros DNS. El remitente debe pertenecer a ese dominio.
+3. Configura estas variables en Netlify, en **Project configuration → Environment variables**:
+   - `RESEND_API_KEY`: la API key de Resend.
+   - `RESEND_FROM_EMAIL`: remitente verificado, por ejemplo `Portfolio <contacto@tudominio.com>`.
+   - `CONTACT_EMAIL`: dirección que recibirá los mensajes.
+4. Vuelve a desplegar el sitio para que Netlify aplique las variables.
+
+Para desarrollo local, copia `.env.example` a `.env` y completa los mismos valores. No publiques ni subas `.env` o la API key al repositorio.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+El endpoint `POST /api/contact` valida los datos en el servidor y usa el email del visitante como dirección de respuesta. Sin las variables configuradas, el formulario muestra un error de configuración en vez de indicar que el envío tuvo éxito.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Comandos
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Comando | Acción |
+| --- | --- |
+| `npm run dev` | Inicia el servidor de desarrollo |
+| `npm run build` | Genera la compilación de producción |
+| `npm run preview` | Previsualiza la compilación |
